@@ -1,0 +1,54 @@
+import random
+
+import requests
+from django.conf import settings
+
+API_ROOT = "https://api.steampowered.com"
+
+
+class SteamAPIError(Exception):
+    pass
+
+
+def _get(path, **params):
+    key = getattr(settings, "STEAM_API_KEY", "")
+    if not key:
+        raise SteamAPIError("Configure STEAM_API_KEY no arquivo .env para conectar à Steam.")
+    params["key"] = key
+    try:
+        response = requests.get(f"{API_ROOT}/{path}", params=params, timeout=15)
+        response.raise_for_status()
+        return response.json()
+    except (requests.RequestException, ValueError) as exc:
+        raise SteamAPIError("Não foi possível consultar a Steam agora. Tente novamente mais tarde.") from exc
+
+
+def suggest_achievements(steam_id, ignored_app_ids):
+    data = _get("IPlayerService/GetOwnedGames/v1/", steamid=steam_id, include_appinfo=1, include_played_free_games=1)
+    games = data.get("response", {}).get("games", [])
+    games = [game for game in games if game.get("appid") not in ignored_app_ids and game.get("playtime_forever", 0) > 0]
+    random.shuffle(games)
+
+    suggestions = []
+    for game in games[:20]:
+        try:
+            result = _get("ISteamUserStats/GetPlayerAchievements/v1/", steamid=steam_id, appid=game["appid"])
+        except SteamAPIError:
+            # Jogos sem conquistas ou com dados indisponíveis não impedem as outras consultas.
+            continue
+        player = result.get("playerstats", {})
+        if not player.get("success"):
+            continue
+        pending = [a for a in player.get("achievements", []) if not a.get("achieved")]
+        if pending:
+            achievement = random.choice(pending)
+            suggestions.append({
+                "appid": game["appid"],
+                "game": game.get("name", f"Jogo {game['appid']}"),
+                "name": achievement.get("name", "Conquista"),
+                "description": achievement.get("description") or "Sem descrição disponível.",
+                "icon": achievement.get("icon", ""),
+            })
+        if len(suggestions) >= 3:
+            break
+    return suggestions

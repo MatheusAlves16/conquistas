@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Conquistas do dia{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+  <link rel="stylesheet" href="{% static 'tracker/auth.css' %}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="{% url 'home' %}"><span class="brand-mark">C</span> conquistas</a>
+    <nav>{% if user.is_authenticated %}<span class="username">{{ user.username }}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-button">Sair</button></form>{% else %}<a href="{% url 'login' %}">Entrar</a><a class="nav-cta" href="{% url 'signup' %}">Criar conta</a>{% endif %}</nav>
+  </header>
+  <main>{% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+  <footer>Um pequeno passo a mais na sua biblioteca Steam.</footer>
+</body>
+</html>

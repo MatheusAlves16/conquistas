@@ -1,0 +1,3 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Entrar — Conquistas{% endblock %}
+{% block content %}<section class="auth-card"><div class="eyebrow">BEM-VINDO DE VOLTA</div><h1>Entrar</h1><p>Continue sua jornada de conquistas.</p><a class="button steam-login full" href="{% url 'steam_login' %}">Entrar com Steam <span>↗</span></a><div class="or-line"><span>ou com seu e-mail</span></div><form method="post" class="stack-form">{% csrf_token %}{{ form.as_p }}<button class="button primary full">Entrar <span>↗</span></button></form><p class="auth-switch">Ainda não tem conta? <a href="{% url 'signup' %}">Criar conta</a></p></section>{% endblock %}

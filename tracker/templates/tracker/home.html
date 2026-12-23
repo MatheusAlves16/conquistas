@@ -1,0 +1,6 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Conquistas — sugestões para hoje{% endblock %}
+{% block content %}
+<section class="hero"><div class="eyebrow"><span class="pulse"></span> SUA PRÓXIMA CONQUISTA COMEÇA AQUI</div><h1>Um objetivo novo.<br><em>Todo dia.</em></h1><p>Conecte sua biblioteca Steam e receba ideias de conquistas que ainda estão esperando por você.</p><div class="actions"><a class="button primary" href="{% url 'steam_login' %}">Entrar com Steam <span>↗</span></a><a class="text-link" href="{% url 'signup' %}">Criar conta com e-mail</a></div><div class="hero-note"><span>✦</span> Seus jogos, suas regras. Ignore qualquer jogo que quiser.</div></section>
+<section class="feature-row"><article><b>01</b><h3>Conecte sua Steam</h3><p>Informe o SteamID público para encontrarmos sua biblioteca.</p></article><article><b>02</b><h3>Escolha o que ignorar</h3><p>Deixe de fora os jogos que não quer acompanhar.</p></article><article><b>03</b><h3>Volte para jogar</h3><p>Receba até três conquistas pendentes como ponto de partida.</p></article></section>
+{% endblock %}
