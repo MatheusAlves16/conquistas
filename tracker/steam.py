@@ -32,6 +32,15 @@ def _get(path, **params):
         raise SteamAPIError("Não foi possível consultar a Steam agora. Tente novamente mais tarde.") from exc
 
 
+def get_achievement_details(app_id):
+    try:
+        data = _get("ISteamUserStats/GetSchemaForGame/v2/", appid=app_id, l="portuguese")
+    except SteamAPIError:
+        return {}
+    achievements = data.get("game", {}).get("availableGameStats", {}).get("achievements", [])
+    return {item["name"]: item for item in achievements if item.get("name")}
+
+
 def suggest_achievements(steam_id, ignored_app_ids):
     data = _get("IPlayerService/GetOwnedGames/v1/", steamid=steam_id, include_appinfo=1, include_played_free_games=1)
     games = data.get("response", {}).get("games", [])
@@ -51,12 +60,13 @@ def suggest_achievements(steam_id, ignored_app_ids):
         pending = [a for a in player.get("achievements", []) if not a.get("achieved")]
         if pending:
             achievement = random.choice(pending)
+            details = get_achievement_details(game["appid"]).get(achievement.get("apiname"), {})
             suggestions.append({
                 "appid": game["appid"],
                 "game": game.get("name", f"Jogo {game['appid']}"),
-                "name": achievement.get("name", "Conquista"),
-                "description": achievement.get("description") or "Sem descrição disponível.",
-                "icon": achievement.get("icon", ""),
+                "name": details.get("displayName") or achievement.get("name") or achievement.get("apiname") or "Conquista",
+                "description": details.get("description") or achievement.get("description") or "Sem descrição disponível.",
+                "icon": details.get("icon") or achievement.get("icon") or "",
             })
         if len(suggestions) >= 3:
             break
