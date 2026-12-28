@@ -13,7 +13,7 @@ from django.views.decorators.http import require_POST
 
 from .forms import IgnoredGameForm, SignUpForm, SteamProfileForm
 from .models import DailySuggestion, IgnoredGame, SteamProfile
-from .steam import SteamAPIError, suggest_achievements
+from .steam import SteamAPIError, get_persona_name, suggest_achievements
 
 
 def home(request):
@@ -71,6 +71,11 @@ def steam_callback(request):
             user.set_unusable_password()
             user.save(update_fields=("password",))
         SteamProfile.objects.get_or_create(user=user, defaults={"steam_id": steam_id})
+    if not user.first_name:
+        name = get_persona_name(steam_id)
+        if name:
+            user.first_name = name[:150]
+            user.save(update_fields=("first_name",))
     login(request, user)
     return redirect("dashboard")
 

@@ -6,11 +6,12 @@ from .models import IgnoredGame
 
 
 class SignUpForm(UserCreationForm):
+    first_name = forms.CharField(max_length=150, required=True, label="Nome")
     email = forms.EmailField(required=True, label="E-mail")
 
     class Meta:
         model = User
-        fields = ("username", "email", "password1", "password2")
+        fields = ("first_name", "username", "email", "password1", "password2")
 
 
 class SteamProfileForm(forms.Form):

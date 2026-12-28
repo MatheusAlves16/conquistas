@@ -10,6 +10,15 @@ class SteamAPIError(Exception):
     pass
 
 
+def get_persona_name(steam_id):
+    try:
+        data = _get("ISteamUser/GetPlayerSummaries/v2/", steamids=steam_id)
+    except SteamAPIError:
+        return ""
+    players = data.get("response", {}).get("players", [])
+    return players[0].get("personaname", "") if players else ""
+
+
 def _get(path, **params):
     key = getattr(settings, "STEAM_API_KEY", "")
     if not key:

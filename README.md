@@ -39,3 +39,13 @@ O gerador examina até 20 jogos jogados por busca e escolhe até uma conquista p
 - Algumas conquistas ou jogos podem não aparecer se o desenvolvedor não expuser estatísticas na Steam.
 - A chave API e os perfis públicos são necessários para essa integração. A aplicação não pede nem armazena senha da Steam.
 - Antes de publicar em produção, defina `DEBUG=0`, `ALLOWED_HOSTS` correto, HTTPS e uma `SECRET_KEY` forte.
+
+## Fazer
+
+- Dizer qual conquista pegar invés de só o jogo e o link que leva para pagina do jogo ser para conquista (Imagem, nome e descrição)
+- Garantir que os jogos ignorados não apareçam
+- Tirar a dica de hoje
+- Tirar o hoje
+- Primeira caixa de texto só aceita número e a letra 'E'
+- Segunda caixa de texto ser um selecionador dos jogos da sua biblioteca
+- Tirar número de jogos na parte de jogos ignorados
