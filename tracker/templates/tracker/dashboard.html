@@ -41,11 +41,12 @@
               </div>
 
               <a
-                href="https://store.steampowered.com/app/{{ item.appid }}/"
+                href="https://steamcommunity.com/stats/{{ item.appid }}/achievements/"
                 target="_blank"
                 rel="noopener"
                 class="open-game"
-                aria-label="Abrir {{ item.game }} na Steam"
+                aria-label="Abrir conquistas de {{ item.game }} na Steam (nova aba)"
+                title="Ver conquistas de {{ item.game }} na Steam"
               >↗</a>
             </div>
           {% endfor %}
